@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Método ABCDE Training — treinamento de decisão e resposta a emergências para vigilantes, gestores escolares, equipes de segurança institucional, professores e funcionários." />
+<link rel="icon" href="data:," />
+<title>Método ABCDE Training — Treinamento de decisão em emergências</title>
+<style>
+  :root{
+    --navy:#0a1f3c;
+    --navy-2:#0e2a50;
+    --navy-3:#12325e;
+    --gold:#c6a15b;
+    --gold-2:#e3c98f;
+    --gold-dark:#9a7a3c;
+    --bg:#f2f4f7;
+    --surface:#ffffff;
+    --surface-2:#eaf0f7;
+    --ink:#14243c;
+    --muted:#51627a;
+    --line:#d5dde8;
+    --ok:#1d6b4f;
+    --radius:16px;
+    --shadow:0 18px 45px rgba(10,31,60,.14);
+    --shadow-sm:0 6px 20px rgba(10,31,60,.09);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#071426;
+      --surface:#0d213f;
+      --surface-2:#122a4d;
+      --ink:#eef3fa;
+      --muted:#b3c2d8;
+      --line:#24406a;
+      --ok:#7fd6b2;
+      --shadow:0 18px 45px rgba(0,0,0,.45);
+      --shadow-sm:0 6px 20px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  @media (min-width:860px){ body{padding-bottom:0} }
+  h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.01em}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.7rem,5.4vw,2.5rem);font-weight:700}
+  h3{font-size:1.12rem;font-weight:700}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  .section{padding:64px 0}
+  @media (min-width:860px){ .section{padding:88px 0} }
+  .lead{color:var(--muted);font-size:1.08rem;max-width:44rem}
+  .section-head{max-width:46rem;margin-bottom:36px}
+  .section-head h2{margin-bottom:14px}
+  .rule{width:56px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:20px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(198,161,91,.22), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, rgba(35,84,150,.55), transparent 60%),
+      linear-gradient(160deg,var(--navy-3),var(--navy) 55%,#06162c);
+    color:#f4f7fc;
+    padding:44px 0 56px;
+    border-bottom:4px solid var(--gold);
+  }
+  @media (min-width:860px){ .hero{padding:72px 0 84px} }
+  .brandline{display:flex;align-items:center;gap:12px;margin-bottom:38px}
+  .brandline svg{flex:none}
+  .brandline .name{font-weight:800;letter-spacing:.14em;font-size:.92rem;text-transform:uppercase}
+  .brandline .name span{color:var(--gold-2)}
+  .brandline .tag{display:block;font-weight:600;letter-spacing:.08em;font-size:.68rem;color:#a9bcd6;text-transform:uppercase;margin-top:2px}
+  .hero-grid{display:grid;gap:40px}
+  @media (min-width:960px){ .hero-grid{grid-template-columns:1.15fr .85fr;align-items:center;gap:56px} }
+  .hero h1{font-size:clamp(2.15rem,7.2vw,3.6rem);margin-bottom:20px}
+  .hero h1 em{font-style:normal;color:var(--gold-2)}
+  .hero .sub{color:#c9d6ea;font-size:1.12rem;max-width:36rem;margin-bottom:26px}
+  .hero .sub strong{color:#fff}
+  .audience{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;padding:0;list-style:none}
+  .audience li{
+    border:1px solid rgba(227,201,143,.45);color:#e9eef7;border-radius:999px;
+    padding:7px 14px;font-size:.86rem;font-weight:600;background:rgba(255,255,255,.05);
+  }
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:54px;padding:14px 28px;border-radius:12px;
+    font-weight:800;font-size:1rem;text-decoration:none;text-align:center;
+    transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+  }
+  .btn-gold{background:linear-gradient(180deg,#d9ba7c,var(--gold));color:#231806;box-shadow:0 10px 26px rgba(198,161,91,.35)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(198,161,91,.45)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.4);color:#fff;background:transparent}
+  .btn-ghost:hover{border-color:var(--gold-2);color:var(--gold-2)}
+  .btn-navy{background:var(--navy);color:#fff;box-shadow:var(--shadow-sm)}
+  .btn-navy:hover{background:var(--navy-2);transform:translateY(-2px)}
+  @media (prefers-color-scheme: dark){ .btn-navy{background:var(--gold);color:#231806} }
+  .hero-facts{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);
+    border-radius:14px;overflow:hidden;max-width:36rem;
+  }
+  @media (min-width:640px){ .hero-facts{grid-template-columns:repeat(4,1fr)} }
+  .hero-facts div{background:rgba(6,22,44,.72);padding:14px 16px}
+  .hero-facts b{display:block;font-size:1.22rem;color:var(--gold-2);line-height:1.2}
+  .hero-facts span{font-size:.8rem;color:#a9bcd6;line-height:1.35;display:block;margin-top:2px}
+
+  /* Protocol card (hero visual) */
+  .protocol{
+    background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+    border:1px solid rgba(227,201,143,.35);border-radius:20px;padding:26px 24px;
+    box-shadow:0 24px 60px rgba(0,0,0,.35);
+  }
+  .protocol h2{font-family:inherit;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);margin-bottom:18px}
+  .protocol ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .protocol li{display:flex;align-items:center;gap:14px;background:rgba(6,22,44,.55);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 14px}
+  .protocol .letter{
+    flex:none;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;
+    font-family:Georgia,serif;font-weight:700;font-size:1.3rem;color:#231806;
+    background:linear-gradient(180deg,#e3c98f,var(--gold));
+  }
+  .protocol b{display:block;font-size:1rem;line-height:1.25}
+  .protocol small{color:#a9bcd6;font-size:.85rem;line-height:1.35;display:block}
+  .protocol .signature{
+    margin-top:20px;padding-top:18px;border-top:1px solid rgba(227,201,143,.3);
+    font-family:Georgia,serif;font-style:italic;font-size:1.12rem;color:#f0e3c4;text-align:center;
+  }
+
+  /* ---------- Dor ---------- */
+  .pain-grid{display:grid;gap:16px}
+  @media (min-width:760px){ .pain-grid{grid-template-columns:repeat(2,1fr)} }
+  .pain{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow-sm);
+  }
+  .pain .q{font-family:Georgia,serif;font-size:1.28rem;font-weight:700;color:var(--navy);margin-bottom:8px}
+  @media (prefers-color-scheme: dark){ .pain .q{color:var(--gold-2)} }
+  .pain p{color:var(--muted);font-size:.98rem}
+  .pain-note{
+    margin-top:28px;background:var(--navy);color:#e9eef7;border-radius:var(--radius);
+    padding:26px 28px;border-left:5px solid var(--gold);
+  }
+  .pain-note p{font-size:1.08rem}
+  .pain-note strong{color:var(--gold-2)}
+
+  /* ---------- Pilares ---------- */
+  .pillars-band{background:var(--surface);border-block:1px solid var(--line)}
+  .pillars{display:grid;gap:16px}
+  @media (min-width:760px){ .pillars{grid-template-columns:repeat(2,1fr)} }
+  @media (min-width:1020px){ .pillars{grid-template-columns:repeat(5,1fr)} }
+  .pillar{
+    border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--radius);
+    padding:24px 22px;background:var(--bg);display:flex;flex-direction:column;gap:10px;
+  }
+  .pillar .big{
+    font-family:Georgia,serif;font-size:3rem;font-weight:700;line-height:1;color:var(--navy);
+  }
+  @media (prefers-color-scheme: dark){ .pillar .big{color:var(--gold-2)} }
+  .pillar h3{font-size:1.2rem}
+  .pillar p{color:var(--muted);font-size:.95rem}
+  .pillar .when{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:.86rem;color:var(--muted)}
+  .pillar .when b{color:var(--ink)}
+  .pillars-foot{margin-top:26px;color:var(--muted);max-width:52rem}
+  .pillars-foot strong{color:var(--ink)}
+
+  /* ---------- Para quem ---------- */
+  .who{display:grid;gap:16px}
+  @media (min-width:760px){ .who{grid-template-columns:repeat(2,1fr)} }
+  @media (min-width:1020px){ .who{grid-template-columns:repeat(4,1fr)} }
+  .who-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
+  .who-card svg{margin-bottom:14px}
+  .who-card h3{margin-bottom:8px}
+  .who-card p{color:var(--muted);font-size:.95rem}
+  .not-box{
+    margin-top:28px;border:1.5px dashed var(--gold-dark);border-radius:var(--radius);
+    padding:26px 28px;background:var(--surface);
+  }
+  .not-box h3{margin-bottom:14px}
+  .not-box ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  @media (min-width:760px){ .not-box ul{grid-template-columns:repeat(2,1fr);gap:12px 32px} }
+  .not-box li{padding-left:30px;position:relative;color:var(--muted);font-size:.98rem}
+  .not-box li::before{content:"✕";position:absolute;left:2px;top:0;color:var(--gold-dark);font-weight:800}
+  .not-box li strong{color:var(--ink)}
+
+  /* ---------- Módulos ---------- */
+  .modules-band{background:linear-gradient(170deg,var(--navy-2),var(--navy) 60%,#06162c);color:#eef3fa}
+  .modules-band .lead{color:#b9c9df}
+  .modules{display:grid;gap:14px;counter-reset:mod}
+  @media (min-width:860px){ .modules{grid-template-columns:repeat(2,1fr)} }
+  .module{
+    display:flex;gap:18px;background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.13);border-radius:var(--radius);padding:22px;
+  }
+  .module .num{
+    flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+    border:2px solid var(--gold);color:var(--gold-2);
+    font-family:Georgia,serif;font-weight:700;font-size:1.25rem;
+  }
+  .module h3{margin-bottom:6px;color:#fff}
+  .module p{color:#b9c9df;font-size:.95rem}
+  .workload{
+    margin-top:32px;display:grid;gap:18px;background:rgba(6,22,44,.6);
+    border:1px solid rgba(227,201,143,.35);border-radius:var(--radius);padding:26px 28px;
+  }
+  @media (min-width:860px){ .workload{grid-template-columns:auto 1fr;align-items:center;gap:36px} }
+  .workload .hours{text-align:center}
+  .workload .hours b{font-family:Georgia,serif;font-size:3.2rem;color:var(--gold-2);line-height:1;display:block}
+  .workload .hours span{color:#a9bcd6;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+  .workload p{color:#c9d6ea}
+  .workload strong{color:#fff}
+
+  /* ---------- Materiais / bônus ---------- */
+  .materials{display:grid;gap:16px}
+  @media (min-width:760px){ .materials{grid-template-columns:repeat(2,1fr)} }
+  .material{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px;
+  }
+  .material .badge{
+    align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    padding:5px 11px;border-radius:999px;background:var(--surface-2);color:var(--navy);
+    border:1px solid var(--line);
+  }
+  @media (prefers-color-scheme: dark){ .material .badge{color:var(--gold-2)} }
+  .material .badge.all{background:var(--navy);color:var(--gold-2);border-color:var(--navy)}
+  .material p{color:var(--muted);font-size:.97rem}
+
+  /* ---------- Planos ---------- */
+  .plans-band{background:var(--surface);border-block:1px solid var(--line)}
+  .plans{display:grid;gap:22px;align-items:stretch;max-width:920px;margin-inline:auto}
+  @media (min-width:820px){ .plans{grid-template-columns:1fr 1.08fr} }
+  .plan{
+    border:1.5px solid var(--line);border-radius:20px;padding:32px 28px;
+    background:var(--bg);display:flex;flex-direction:column;position:relative;
+  }
+  .plan.featured{
+    background:linear-gradient(175deg,var(--navy-2),var(--navy) 65%,#06162c);
+    color:#eef3fa;border-color:var(--gold);box-shadow:var(--shadow);
+  }
+  .plan .flag{
+    position:absolute;top:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;
+    background:linear-gradient(180deg,#d9ba7c,var(--gold));color:#231806;
+    font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    padding:7px 16px;border-radius:999px;box-shadow:var(--shadow-sm);
+  }
+  .plan h3{font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:6px}
+  .plan.featured h3{color:var(--gold-2)}
+  .plan .for{color:var(--muted);font-size:.95rem;margin-bottom:20px;min-height:3rem}
+  .plan.featured .for{color:#b9c9df}
+  .price{display:flex;align-items:baseline;gap:6px;margin-bottom:4px}
+  .price .cur{font-size:1.1rem;font-weight:700}
+  .price .val{font-family:Georgia,serif;font-size:3.4rem;font-weight:700;line-height:1}
+  .price-note{font-size:.88rem;color:var(--muted);margin-bottom:24px}
+  .plan.featured .price-note{color:#a9bcd6}
+  .plan ul{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:11px}
+  .plan li{padding-left:32px;position:relative;font-size:.99rem}
+  .plan li::before{
+    content:"✓";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;
+    display:grid;place-items:center;font-size:.78rem;font-weight:800;
+    background:var(--surface-2);color:var(--ok);border:1px solid var(--line);
+  }
+  .plan.featured li::before{background:rgba(227,201,143,.16);color:var(--gold-2);border-color:rgba(227,201,143,.4)}
+  .plan li.off{color:var(--muted);opacity:.75}
+  .plan li.off::before{content:"—";color:var(--muted)}
+  .plan .btn{margin-top:auto;width:100%}
+  .plan .secure{text-align:center;font-size:.82rem;color:var(--muted);margin-top:14px}
+  .plan.featured .secure{color:#a9bcd6}
+  .plans-note{text-align:center;color:var(--muted);margin-top:30px;font-size:.95rem}
+
+  /* ---------- Certificado + garantia ---------- */
+  .cert-grid{display:grid;gap:22px}
+  @media (min-width:900px){ .cert-grid{grid-template-columns:1.1fr .9fr} }
+  .cert-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:30px;box-shadow:var(--shadow-sm);
+  }
+  .cert-visual{
+    border:2px solid var(--gold);border-radius:12px;padding:26px 22px;text-align:center;
+    background:var(--bg);margin-bottom:24px;position:relative;
+  }
+  .cert-visual::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:8px;pointer-events:none}
+  .cert-visual .ct{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);font-weight:800}
+  .cert-visual .cn{font-family:Georgia,serif;font-size:1.5rem;font-weight:700;margin:8px 0 4px;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .cert-visual .cn{color:var(--gold-2)} }
+  .cert-visual p{color:var(--muted);font-size:.9rem}
+  .cert-card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .cert-card li{padding-left:30px;position:relative;color:var(--muted);font-size:.98rem}
+  .cert-card li::before{content:"✓";position:absolute;left:2px;color:var(--ok);font-weight:800}
+  .cert-card li strong{color:var(--ink)}
+  .disclaimer{
+    margin-top:20px;background:var(--surface-2);border:1px solid var(--line);
+    border-radius:12px;padding:18px 20px;font-size:.94rem;color:var(--muted);
+  }
+  .disclaimer strong{color:var(--ink)}
+  .guarantee{
+    background:linear-gradient(170deg,var(--navy-2),var(--navy));color:#eef3fa;
+    border-radius:20px;padding:32px 30px;border:1px solid rgba(227,201,143,.4);
+    display:flex;flex-direction:column;gap:16px;
+  }
+  .guarantee .seal{display:flex;align-items:center;gap:16px}
+  .guarantee .seal b{font-family:Georgia,serif;font-size:2.6rem;color:var(--gold-2);line-height:1}
+  .guarantee .seal span{color:#b9c9df;font-size:.92rem;line-height:1.4}
+  .guarantee h3{font-family:Georgia,serif;font-size:1.5rem;color:#fff}
+  .guarantee p{color:#c9d6ea;font-size:.99rem}
+  .guarantee .lifetime{
+    margin-top:auto;border-top:1px solid rgba(255,255,255,.16);padding-top:18px;
+    display:flex;gap:12px;align-items:flex-start;
+  }
+  .guarantee .lifetime p{font-size:.95rem}
+  .guarantee .lifetime strong{color:var(--gold-2)}
+
+  /* ---------- FAQ ---------- */
+  .faq-band{background:var(--surface);border-top:1px solid var(--line)}
+  .faq{max-width:820px;margin-inline:auto;display:grid;gap:12px}
+  details{
+    border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden;
+  }
+  summary{
+    cursor:pointer;list-style:none;padding:18px 22px;font-weight:700;font-size:1.02rem;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.5rem;font-weight:400;color:var(--gold-dark);flex:none;line-height:1}
+  details[open] summary::after{content:"–"}
+  details .answer{padding:0 22px 20px;color:var(--muted);font-size:.99rem}
+  details .answer strong{color:var(--ink)}
+
+  /* ---------- Final CTA ---------- */
+  .final{
+    background:
+      radial-gradient(800px 420px at 50% -20%, rgba(198,161,91,.25), transparent 60%),
+      linear-gradient(165deg,var(--navy-3),var(--navy) 60%,#06162c);
+    color:#f4f7fc;text-align:center;padding:72px 0 80px;
+  }
+  .final h2{color:#fff;max-width:42rem;margin:0 auto 16px}
+  .final h2 em{font-style:normal;color:var(--gold-2)}
+  .final p{color:#c9d6ea;max-width:38rem;margin:0 auto 32px}
+  .final .cta-row{justify-content:center;margin-bottom:18px}
+  .final .mini{font-size:.88rem;color:#8fa5c2}
+
+  footer{background:#050f1f;color:#8fa5c2;padding:40px 0 48px;font-size:.88rem}
+  footer .wrap{display:grid;gap:18px}
+  @media (min-width:820px){ footer .wrap{grid-template-columns:1.2fr .8fr;gap:48px} }
+  footer .fname{color:#e9eef7;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;margin-bottom:8px}
+  footer .fname span{color:var(--gold-2)}
+  footer p{line-height:1.65}
+
+  /* Sticky mobile bar */
+  .sticky-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:rgba(6,22,44,.97);border-top:2px solid var(--gold);
+    padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;align-items:center;gap:14px;
+  }
+  @media (min-width:860px){ .sticky-bar{display:none} }
+  .sticky-bar .prices{color:#c9d6ea;font-size:.8rem;line-height:1.35}
+  .sticky-bar .prices b{color:#fff;font-size:.95rem;display:block}
+  .sticky-bar .btn{margin-left:auto;min-height:48px;padding:12px 20px;flex:none}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="brandline">
+      <svg width="44" height="50" viewBox="0 0 44 50" fill="none" aria-hidden="true">
+        <path d="M22 2 40 8v16c0 12-7.5 20-18 24C11.5 44 4 36 4 24V8L22 2Z" stroke="#c6a15b" stroke-width="2.5" fill="rgba(198,161,91,.12)"/>
+        <path d="M14 25l6 6 11-12" stroke="#e3c98f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <span class="name">Método <span>ABCDE</span> Training</span>
+        <span class="tag">Decisão e resposta a emergências</span>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1>Nos primeiros minutos, <em>quem decide certo</em> protege todo mundo.</h1>
+        <p class="sub">
+          Um treinamento direto e estruturado para quem pode estar na linha de frente de uma
+          emergência: <strong>acionar, criar barreira, comunicar, defender como último recurso
+          e evacuar</strong> — com um protocolo claro para decidir sob pressão, sem improvisar.
+        </p>
+        <ul class="audience">
+          <li>Vigilantes e profissionais de segurança</li>
+          <li>Gestores escolares</li>
+          <li>Equipes de segurança institucional</li>
+          <li>Professores e funcionários</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#planos">Ver planos e garantir acesso</a>
+          <a class="btn btn-ghost" href="#pilares">Conhecer os 5 pilares</a>
+        </div>
+        <div class="hero-facts">
+          <div><b>8</b><span>módulos em vídeo</span></div>
+          <div><b>4 horas</b><span>de carga horária total</span></div>
+          <div><b>7 dias</b><span>de garantia incondicional</span></div>
+          <div><b>Vitalício</b><span>acesso ao conteúdo</span></div>
+        </div>
+      </div>
+
+      <div class="protocol" aria-label="Os cinco pilares do Método ABCDE">
+        <h2>O protocolo ABCDE</h2>
+        <ol>
+          <li><span class="letter">A</span><div><b>Acionamento</b><small>Chamar ajuda cedo, do jeito certo</small></div></li>
+          <li><span class="letter">B</span><div><b>Barreira</b><small>Ganhar tempo e distância da ameaça</small></div></li>
+          <li><span class="letter">C</span><div><b>Comunicar</b><small>Informação clara, sem espalhar pânico</small></div></li>
+          <li><span class="letter">D</span><div><b>Defesa</b><small>Último recurso, quando não há outra saída</small></div></li>
+          <li><span class="letter">E</span><div><b>Evacuação</b><small>Sair com ordem e conferir quem saiu</small></div></li>
+        </ol>
+        <p class="signature">“Não é decorar letras, é treinar decisões.”</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= DOR ================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="rule"></div>
+      <h2>Numa emergência, o problema raramente é falta de coragem. É falta de protocolo.</h2>
+      <p class="lead">
+        Quando algo grave acontece, os primeiros minutos decidem quase tudo — e é justamente
+        neles que a maioria das instituições descobre que cada pessoa imaginava uma resposta
+        diferente. Sem um método comum, a reação vira improviso.
+      </p>
+    </div>
+
+    <div class="pain-grid">
+      <article class="pain">
+        <p class="q">“Quem aciona a polícia — e com quais informações?”</p>
+        <p>Se ninguém sabe quem liga, todos presumem que outra pessoa já ligou. E uma ligação sem localização precisa e sem descrição objetiva atrasa a resposta de quem vem ajudar.</p>
+      </article>
+      <article class="pain">
+        <p class="q">“A gente tranca a porta ou sai correndo?”</p>
+        <p>Barreira, evacuação, lockdown e lockout são decisões diferentes para cenários diferentes. Escolher a errada — ou hesitar entre elas — custa o tempo que não volta.</p>
+      </article>
+      <article class="pain">
+        <p class="q">“Como aviso todo mundo sem espalhar pânico?”</p>
+        <p>Comunicação confusa gera boato, tumulto e decisões contraditórias. Quem comunica precisa de roteiro: o que dizer, para quem, em que ordem.</p>
+      </article>
+      <article class="pain">
+        <p class="q">“Todos saíram? Quem confere?”</p>
+        <p>Evacuar sem rota definida, ponto de encontro e conferência de presença deixa gente para trás — e ninguém sabe dizer às autoridades quem ainda está lá dentro.</p>
+      </article>
+    </div>
+
+    <div class="pain-note">
+      <p>
+        Nenhum treinamento pode prometer impedir um ataque — e este também não promete.
+        O que ele faz é <strong>preparar pessoas comuns e profissionais de segurança para
+        decidir melhor nos minutos em que a decisão mais importa</strong>, com um protocolo
+        simples o bastante para ser lembrado sob estresse.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PILARES ================= -->
+<section class="section pillars-band" id="pilares">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="rule"></div>
+      <h2>Os 5 pilares do Método ABCDE</h2>
+      <p class="lead">
+        Cinco respostas possíveis, organizadas em um protocolo fácil de memorizar e de treinar
+        com a equipe. A ordem das letras é um mapa de decisão — não uma fila rígida: o cenário
+        é quem manda qual pilar entra primeiro.
+      </p>
+    </div>
+
+    <div class="pillars">
+      <article class="pillar">
+        <span class="big">A</span>
+        <h3>Acionamento</h3>
+        <p>Acionar as autoridades e a rede de apoio o quanto antes, com as informações que realmente ajudam: onde, o quê, quantos, para onde foram.</p>
+        <p class="when"><b>Entra quando:</b> há qualquer sinal confirmado de ameaça — esperar “ter certeza” custa minutos.</p>
+      </article>
+      <article class="pillar">
+        <span class="big">B</span>
+        <h3>Barreira</h3>
+        <p>Usar portas, travas, mobiliário e distância para retardar o acesso da ameaça e ganhar o recurso mais valioso numa emergência: tempo.</p>
+        <p class="when"><b>Entra quando:</b> sair não é seguro e é preciso se proteger onde se está.</p>
+      </article>
+      <article class="pillar">
+        <span class="big">C</span>
+        <h3>Comunicar</h3>
+        <p>Transmitir ordens curtas, claras e verificáveis — para a equipe, para o público e para as autoridades — sem gerar pânico nem boato.</p>
+        <p class="when"><b>Entra quando:</b> sempre. Comunicação acompanha todos os outros pilares.</p>
+      </article>
+      <article class="pillar">
+        <span class="big">D</span>
+        <h3>Defesa</h3>
+        <p>O último recurso, tratado de forma conceitual: princípios de decisão para o cenário extremo em que não há fuga nem barreira possível.</p>
+        <p class="when"><b>Entra quando:</b> somente quando todas as outras opções se esgotaram.</p>
+      </article>
+      <article class="pillar">
+        <span class="big">E</span>
+        <h3>Evacuação</h3>
+        <p>Retirar as pessoas da área de risco por rotas planejadas, reunir no ponto de encontro e conferir a presença de todos.</p>
+        <p class="when"><b>Entra quando:</b> existe rota segura de saída — sair cedo e em ordem salva vidas.</p>
+      </article>
+    </div>
+
+    <p class="pillars-foot">
+      O treinamento conecta os cinco pilares ao <strong>ciclo OODA</strong> (Observar, Orientar,
+      Decidir, Agir), para que a equipe não apenas conheça as respostas — mas saiba
+      <strong>escolher entre elas</strong> conforme o cenário muda.
+    </p>
+  </div>
+</section>
+
+<!-- ================= PARA QUEM ================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="rule"></div>
+      <h2>Para quem é este treinamento</h2>
+      <p class="lead">Feito para quem tem responsabilidade sobre outras pessoas — na portaria, na sala de aula ou na gestão.</p>
+    </div>
+
+    <div class="who">
+      <article class="who-card">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.5V11c0 4.5-3 7.7-7 9.5C8 18.7 5 15.5 5 11V5.5L12 3Z" stroke="#c6a15b" stroke-width="1.8"/><path d="M9 11.5l2.2 2.2L15.5 9.5" stroke="#c6a15b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Vigilantes e profissionais de segurança</h3>
+        <p>Um protocolo de decisão para complementar a formação: priorizar, comunicar e agir com método nos primeiros minutos.</p>
+      </article>
+      <article class="who-card">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12" stroke="#c6a15b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21v-5h4v5" stroke="#c6a15b" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <h3>Gestores escolares</h3>
+        <p>Base para estruturar o plano de emergência da escola, definir papéis e conduzir simulados com a equipe.</p>
+      </article>
+      <article class="who-card">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.2" stroke="#c6a15b" stroke-width="1.8"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2.2 2.7 4.7" stroke="#c6a15b" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <h3>Equipes de segurança institucional</h3>
+        <p>Uma linguagem comum de resposta para portarias, recepções e equipes de apoio de empresas, igrejas, clínicas e condomínios.</p>
+      </article>
+      <article class="who-card">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" stroke="#c6a15b" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 18V5.5M8 7.5h8" stroke="#c6a15b" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <h3>Professores e funcionários</h3>
+        <p>Clareza sobre o seu papel numa emergência: o que fazer, o que não fazer e como proteger alunos e colegas.</p>
+      </article>
+    </div>
+
+    <div class="not-box">
+      <h3>Transparência: o que este curso não é</h3>
+      <ul>
+        <li><strong>Não é curso de formação ou reciclagem de vigilante</strong> e não habilita ninguém para a função.</li>
+        <li><strong>Não tem validade do MEC</strong> — é um curso livre de capacitação (detalhes abaixo).</li>
+        <li><strong>Não promete evitar ataques</strong> nem substitui o trabalho das forças de segurança.</li>
+        <li><strong>Não é treinamento físico de combate</strong> — o pilar Defesa é conceitual e último recurso.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MÓDULOS ================= -->
+<section class="section modules-band" id="modulos">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="rule"></div>
+      <h2>Conteúdo programático: 8 módulos</h2>
+      <p class="lead">
+        Videoaulas objetivas — 22min52s no total — acompanhadas de PDF técnico, leitura guiada
+        e atividades. Direto ao ponto, para caber na rotina de quem trabalha.
+      </p>
+    </div>
+
+    <div class="modules">
+      <article class="module">
+        <span class="num">1</span>
+        <div><h3>Fundamentos</h3><p>Os princípios do Método ABCDE, os limites do treinamento e a responsabilidade de quem decide pelos outros.</p></div>
+      </article>
+      <article class="module">
+        <span class="num">2</span>
+        <div><h3>Ciclo OODA</h3><p>Observar, Orientar, Decidir e Agir: como decidir rápido e bem sob pressão, sem congelar nem agir no impulso.</p></div>
+      </article>
+      <article class="module">
+        <span class="num">3</span>
+        <div><h3>Prevenção</h3><p>Leitura de ambiente, sinais de alerta, rotina de observação e cultura de segurança no dia a dia da instituição.</p></div>
+      </article>
+      <article class="module">
+        <span class="num">4</span>
+        <div><h3>Acionamento e Comunicar</h3><p>Quem aciona, quem comunica, o que dizer e em que ordem — incluindo o relato objetivo no padrão SALUTE.</p></div>
+      </article>
+      <article class="module">
+        <span class="num">5</span>
+        <div><h3>Barreira</h3><p>Como usar a estrutura do local para retardar o acesso da ameaça e proteger quem está dentro.</p></div>
+      </article>
+      <article class="module">
+        <span class="num">6</span>
+        <div><h3>Evacuação, Lockdown e Lockout</h3><p>Quando sair, quando se trancar e quando impedir a entrada: critérios de decisão, rotas, ponto de encontro e conferência.</p></div>
+      </article>
+      <article class="module">
+        <span class="num">7</span>
+        <div><h3>Defesa</h3><p>O último recurso, em nível conceitual: princípios para o cenário extremo, sem técnicas de combate e sem heroísmo.</p></div>
+      </article>
+      <article class="module">
+        <span class="num">8</span>
+        <div><h3>Plano de Emergência</h3><p>Como transformar o método em documento da instituição: papéis definidos, simulados e revisão periódica.</p></div>
+      </article>
+    </div>
+
+    <div class="workload">
+      <div class="hours"><b>4h</b><span>carga horária total</span></div>
+      <p>
+        A carga horária declarada é de <strong>4 horas</strong>, somando as
+        <strong>videoaulas (22min52s)</strong>, a <strong>leitura do PDF técnico</strong>,
+        as <strong>atividades</strong> e a <strong>prova final</strong> (no plano Completo).
+        Sem inflar número: é o tempo real de dedicação ao treinamento.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MATERIAIS ================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="rule"></div>
+      <h2>Materiais práticos para usar na sua instituição</h2>
+      <p class="lead">
+        Além das videoaulas e do PDF técnico, você recebe ferramentas prontas para aplicar o
+        método — não apenas assistir ao conteúdo.
+      </p>
+    </div>
+
+    <div class="materials">
+      <article class="material">
+        <span class="badge all">Nos dois planos</span>
+        <h3>Checklist de prontidão institucional</h3>
+        <p>Uma lista de verificação para avaliar, item a item, o quanto a sua escola, empresa ou instituição está preparada hoje — e o que corrigir primeiro.</p>
+      </article>
+      <article class="material">
+        <span class="badge all">Nos dois planos</span>
+        <h3>Cartão de bolso ABCDE / SALUTE</h3>
+        <p>O protocolo resumido em um cartão para imprimir e manter na portaria, na secretaria ou no bolso: os 5 pilares e o roteiro de relato objetivo da ocorrência.</p>
+      </article>
+      <article class="material">
+        <span class="badge">Plano Completo</span>
+        <h3>Modelo de Plano de Emergência</h3>
+        <p>Documento editável para adaptar à sua instituição: responsáveis, rotas, pontos de encontro, comunicação e procedimentos por cenário.</p>
+      </article>
+      <article class="material">
+        <span class="badge">Plano Completo</span>
+        <h3>Roteiro de simulado</h3>
+        <p>Passo a passo para planejar, conduzir e avaliar um simulado com a equipe — porque protocolo que nunca foi treinado não funciona no dia real.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLANOS ================= -->
+<section class="section plans-band" id="planos">
+  <div class="wrap">
+    <div class="section-head" style="margin-inline:auto;text-align:center">
+      <div class="rule" style="margin-inline:auto"></div>
+      <h2>Escolha o seu plano</h2>
+      <p class="lead" style="margin-inline:auto">
+        Acesso vitalício nos dois planos e 7 dias de garantia. A diferença: o Completo inclui
+        os materiais de implantação, a prova final e o certificado.
+      </p>
+    </div>
+
+    <div class="plans">
+      <article class="plan">
+        <h3>Essencial</h3>
+        <p class="for">Para aprender o método e aplicar o básico na sua rotina.</p>
+        <div class="price"><span class="cur">R$</span><span class="val">47</span></div>
+        <p class="price-note">pagamento único · acesso vitalício</p>
+        <ul>
+          <li>8 videoaulas do Método ABCDE (22min52s)</li>
+          <li>PDF técnico completo do treinamento</li>
+          <li>Checklist de prontidão institucional</li>
+          <li>Cartão de bolso ABCDE / SALUTE</li>
+          <li>Acesso vitalício ao conteúdo</li>
+          <li class="off">Modelo de Plano de Emergência</li>
+          <li class="off">Roteiro de simulado</li>
+          <li class="off">Prova final e certificado</li>
+        </ul>
+        <a class="btn btn-navy" href="https://pay.cakto.com.br/u6i4jza_1536219" target="_blank" rel="noopener" id="compra-essencial" data-plano="essencial" aria-label="Comprar o plano Essencial por R$ 47">Quero o Essencial — R$ 47</a>
+        <p class="secure">Garantia de 7 dias · Produto digital</p>
+      </article>
+
+      <article class="plan featured">
+        <span class="flag">Mais completo</span>
+        <h3>Completo</h3>
+        <p class="for">Para implantar o método na instituição e comprovar a conclusão.</p>
+        <div class="price"><span class="cur">R$</span><span class="val">97</span></div>
+        <p class="price-note">pagamento único · acesso vitalício</p>
+        <ul>
+          <li><strong>Tudo do plano Essencial</strong></li>
+          <li>Modelo de Plano de Emergência editável</li>
+          <li>Roteiro de simulado para treinar a equipe</li>
+          <li>Prova final com 10 questões (nota mínima de 70%)</li>
+          <li>Certificado de conclusão de 4 horas</li>
+          <li>Acesso vitalício ao conteúdo</li>
+        </ul>
+        <a class="btn btn-gold" href="https://pay.cakto.com.br/v5df43x_1536335" target="_blank" rel="noopener" id="compra-completo" data-plano="completo" aria-label="Comprar o plano Completo por R$ 97">Quero o Completo — R$ 97</a>
+        <p class="secure">Garantia de 7 dias · Produto digital</p>
+      </article>
+    </div>
+
+    <p class="plans-note">
+      Para gestores e equipes, o <strong>Completo</strong> é o plano indicado: é ele que traz o
+      Plano de Emergência, o roteiro de simulado e o certificado.
+    </p>
+  </div>
+</section>
+
+<!-- ================= CERTIFICADO + GARANTIA ================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="rule"></div>
+      <h2>Certificado e garantia, sem letra miúda</h2>
+    </div>
+
+    <div class="cert-grid">
+      <article class="cert-card">
+        <div class="cert-visual" aria-hidden="true">
+          <p class="ct">Certificado de Conclusão</p>
+          <p class="cn">Método ABCDE Training</p>
+          <p>Curso livre · Carga horária de 4 horas</p>
+        </div>
+        <ul>
+          <li><strong>Plano Completo:</strong> certificado emitido após a conclusão do treinamento e aprovação na prova final.</li>
+          <li><strong>Prova final:</strong> 10 questões sobre o conteúdo, com nota mínima de <strong>70%</strong> para aprovação.</li>
+          <li><strong>Carga horária de 4 horas:</strong> videoaulas (22min52s) + leitura do PDF técnico + atividades + prova.</li>
+        </ul>
+        <div class="disclaimer">
+          <strong>Importante:</strong> este é um <strong>curso livre</strong> de capacitação.
+          O certificado <strong>não possui validade do MEC</strong>, <strong>não habilita para
+          a função de vigilante</strong> e não substitui cursos de formação ou reciclagem
+          exigidos por lei. Ele comprova a conclusão deste treinamento específico.
+        </div>
+      </article>
+
+      <article class="guarantee">
+        <div class="seal">
+          <b>7</b>
+          <span>dias de garantia<br />incondicional</span>
+        </div>
+        <h3>Você decide com calma.</h3>
+        <p>
+          Acesse o treinamento, assista aos módulos e avalie os materiais. Se em até 7 dias
+          você concluir que o Método ABCDE não é para você, basta solicitar o reembolso e
+          devolvemos o valor integral — sem perguntas e sem burocracia.
+        </p>
+        <div class="lifetime">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9" stroke="#c6a15b" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="#e3c98f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p><strong>Acesso vitalício:</strong> pague uma vez e revise o conteúdo quando quiser — inclusive antes de cada simulado com a equipe.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section faq-band">
+  <div class="wrap">
+    <div class="section-head" style="margin-inline:auto;text-align:center">
+      <div class="rule" style="margin-inline:auto"></div>
+      <h2>Perguntas frequentes</h2>
+    </div>
+
+    <div class="faq">
+      <details>
+        <summary>Preciso ter experiência em segurança para fazer o curso?</summary>
+        <p class="answer">Não. O treinamento foi desenhado tanto para profissionais de segurança quanto para gestores, professores e funcionários sem formação na área. A linguagem é direta e o protocolo é simples de memorizar.</p>
+      </details>
+      <details>
+        <summary>O certificado vale para trabalhar como vigilante?</summary>
+        <p class="answer"><strong>Não.</strong> É um certificado de conclusão de <strong>curso livre</strong>, com carga horária de 4 horas. Ele <strong>não tem validade do MEC</strong>, não habilita para a função de vigilante e não substitui a formação ou a reciclagem exigidas pela legislação. Ele comprova que você concluiu este treinamento e foi aprovado na prova final.</p>
+      </details>
+      <details>
+        <summary>Como funciona a prova final?</summary>
+        <p class="answer">No plano <strong>Completo</strong>, ao final do treinamento você responde a uma prova com <strong>10 questões</strong> sobre o conteúdo dos módulos. A nota mínima para aprovação e emissão do certificado é de <strong>70%</strong>.</p>
+      </details>
+      <details>
+        <summary>Quanto tempo leva para concluir?</summary>
+        <p class="answer">A carga horária total é de <strong>4 horas</strong>, somando as videoaulas (22min52s), a leitura do PDF técnico, as atividades e a prova final. Como o acesso é vitalício, você avança no seu ritmo.</p>
+      </details>
+      <details>
+        <summary>O pilar Defesa ensina técnicas de luta?</summary>
+        <p class="answer">Não. A Defesa é tratada de forma <strong>conceitual</strong> e como <strong>último recurso</strong> — princípios de decisão para o cenário extremo em que não há fuga nem barreira. O foco do método é evitar chegar a esse ponto: acionar, proteger, comunicar e evacuar.</p>
+      </details>
+      <details>
+        <summary>Este treinamento evita um ataque?</summary>
+        <p class="answer">Nenhum treinamento pode prometer isso, e desconfie de quem promete. O Método ABCDE prepara pessoas e instituições para <strong>decidir melhor e responder com ordem</strong> caso uma emergência aconteça, reduzindo o improviso nos primeiros minutos.</p>
+      </details>
+      <details>
+        <summary>Posso usar os materiais na minha escola ou empresa?</summary>
+        <p class="answer">Sim — essa é a proposta do plano Completo. O checklist de prontidão, o modelo de Plano de Emergência, o roteiro de simulado e o cartão de bolso foram feitos para serem adaptados e aplicados na sua instituição.</p>
+      </details>
+      <details>
+        <summary>E se eu não gostar do treinamento?</summary>
+        <p class="answer">Você tem <strong>7 dias de garantia incondicional</strong>. Se dentro desse prazo decidir que o curso não é para você, solicite o reembolso e devolvemos o valor integral.</p>
+      </details>
+      <details>
+        <summary>Por quanto tempo tenho acesso?</summary>
+        <p class="answer">O acesso é <strong>vitalício</strong> nos dois planos: você pode rever as aulas e baixar os materiais sempre que precisar, sem mensalidade.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL ================= -->
+<section class="final">
+  <div class="wrap">
+    <h2>Não é decorar letras. <em>É treinar decisões.</em></h2>
+    <p>
+      Quando a emergência acontece, não há tempo de pesquisar o que fazer. Há apenas o que
+      foi treinado antes. Comece hoje a preparar você e a sua equipe.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-ghost" href="#planos">Essencial — R$ 47</a>
+      <a class="btn btn-gold" href="#planos">Completo — R$ 97</a>
+    </div>
+    <p class="mini">Acesso vitalício · Garantia de 7 dias · Produto digital</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="fname">Método <span>ABCDE</span> Training</p>
+      <p>
+        Treinamento digital de decisão e resposta a emergências para vigilantes, gestores
+        escolares, equipes de segurança institucional, professores e funcionários.
+      </p>
+    </div>
+    <div>
+      <p>
+        Produto digital, entregue online após a confirmação do pagamento. Curso livre de
+        capacitação, sem validade do MEC e sem habilitação para a função de vigilante.
+        Este treinamento não substitui as forças de segurança nem planos de emergência
+        aprovados pelos órgãos competentes. Em uma emergência real, acione imediatamente
+        a Polícia Militar (190) ou o Corpo de Bombeiros (193).
+      </p>
+      <p style="margin-top:14px">© 2026 Método ABCDE Training. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky mobile bar -->
+<div class="sticky-bar">
+  <div class="prices"><b>Planos: R$ 47 e R$ 97</b>Acesso vitalício · Garantia de 7 dias</div>
+  <a class="btn btn-gold" href="#planos">Ver planos</a>
+</div>
+
+<script>
+  // Fecha os outros itens do FAQ ao abrir um (mantém a leitura focada no mobile).
+  (function () {
+    var items = document.querySelectorAll('.faq details');
+    items.forEach(function (item) {
+      item.addEventListener('toggle', function () {
+        if (!item.open) return;
+        items.forEach(function (other) {
+          if (other !== item) other.open = false;
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
